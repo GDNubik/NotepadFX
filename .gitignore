@@ -1,3 +1,7 @@
 *.class
+target/
 bin/
 .vscode/
+.idea/
+*.iml
+.DS_Store

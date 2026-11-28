@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package application;
+package io.github.gdnubik.notepadfx;
 
 import java.io.File;
 import java.nio.charset.Charset;
@@ -312,8 +312,6 @@ public class MainController {
                 } else {
                     Alert alert = new Alert(AlertType.WARNING);
 
-                    alert.getDialogPane().getStylesheets().add(getClass().getClassLoader().getResource("resources/css/cupertino-dark.css").toExternalForm());
-
                     alert.setTitle("Файл слишком большой");
                     alert.setHeaderText("Файл слишком большой,\nвы точно хотите его открыть?");
                     alert.setContentText("Если вы откроете этот файл, программа может зависнуть");
@@ -367,8 +365,6 @@ public class MainController {
     private void exitNotepad1() {
         Alert alert = new Alert(AlertType.CONFIRMATION);
 
-        alert.getDialogPane().getStylesheets().add(getClass().getClassLoader().getResource("resources/css/cupertino-dark.css").toExternalForm());
-
         alert.setTitle("Сохранить файл?");
         alert.setHeaderText("Сохранить файл перед выходом?");
 
@@ -400,7 +396,7 @@ public class MainController {
     @FXML
     private void openInfoWindow() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("resources/fxml/Info.fxml"));
+            FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/fxml/Info.fxml"));
             Parent root = loader.load();
             
             Scene scene = new Scene(root);
@@ -408,7 +404,7 @@ public class MainController {
             Stage infoStage = new Stage();
 
             infoStage.setTitle("О приложении");
-            infoStage.getIcons().add(new Image(getClass().getClassLoader().getResource("resources/images/about_icon.png").toExternalForm()));
+            infoStage.getIcons().add(new Image(MainController.class.getResource("/images/about_icon.png").toExternalForm()));
             infoStage.initModality(Modality.WINDOW_MODAL);
             infoStage.initOwner(textArea.getScene().getWindow());
             infoStage.setScene(scene);
@@ -452,8 +448,6 @@ public class MainController {
         e.printStackTrace();
         
         Alert alert = new Alert(AlertType.ERROR);
-
-        alert.getDialogPane().getStylesheets().add(getClass().getClassLoader().getResource("resources/css/cupertino-dark.css").toExternalForm());
 
         alert.setTitle("Error");
         alert.setHeaderText("Error");

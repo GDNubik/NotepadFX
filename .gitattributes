@@ -4,4 +4,6 @@ cliff.toml export-ignore
 .gitattributes export-ignore
 CHANGELOG.md export-ignore
 
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
 *.fxml linguist-detectable=true

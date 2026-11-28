@@ -14,47 +14,38 @@
  * limitations under the License.
  */
 
-package application;
+package io.github.gdnubik.notepadfx;
 
+import atlantafx.base.theme.CupertinoDark;
 import javafx.application.Application;
-import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-
-import java.net.URL;
+import javafx.stage.Stage;
 
 public class NotepadFX extends Application {
-
-    URL css = getClass().getClassLoader().getResource("resources/css/cupertino-dark.css");
 
     @Override
     public void start(Stage primaryStage) {
         try {
-            Parent root = FXMLLoader.load(getClass().getClassLoader().getResource("resources/fxml/Main.fxml"));
-            
+            Application.setUserAgentStylesheet(new CupertinoDark().getUserAgentStylesheet());
+
+            Parent root = FXMLLoader.load(NotepadFX.class.getResource("/fxml/Main.fxml"));
             Scene scene = new Scene(root);
 
-            scene.getStylesheets().add(css.toExternalForm());
-            
             primaryStage.setTitle("NotepadFX");
-            primaryStage.getIcons().add(new Image(getClass().getClassLoader().getResource("resources/images/notepadfx_icon.png").toExternalForm()));
+            primaryStage.getIcons().add(new Image(NotepadFX.class.getResource("/images/notepadfx_icon.png").toExternalForm()));
             primaryStage.setScene(scene);
-            
+
             primaryStage.show();
-            
+
         } catch (Exception e) {
             e.printStackTrace();
-        
+
             Alert alert = new Alert(AlertType.ERROR);
-
-            if (css != null) {
-                alert.getDialogPane().getStylesheets().add(css.toExternalForm());
-            }
-
             alert.setTitle("Error");
             alert.setHeaderText("Error");
             alert.setContentText(e.toString());
@@ -62,7 +53,7 @@ public class NotepadFX extends Application {
             alert.showAndWait();
         }
     }
-    
+
     public static void main(String[] args) {
         launch(args);
     }
