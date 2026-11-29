@@ -17,40 +17,41 @@
 package io.github.gdnubik.notepadfx;
 
 import atlantafx.base.theme.CupertinoDark;
+import io.github.gdnubik.notepadfx.ui.DialogHelper;
+import java.util.Objects;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
+/**
+ * Точка входа JavaFX-приложения NotepadFX.
+ */
 public class NotepadFX extends Application {
+
+    private static final String MAIN_FXML_PATH = "/fxml/Main.fxml";
+    private static final String APP_ICON_PATH = "/images/notepadfx_icon.png";
 
     @Override
     public void start(Stage primaryStage) {
         try {
             Application.setUserAgentStylesheet(new CupertinoDark().getUserAgentStylesheet());
 
-            Parent root = FXMLLoader.load(NotepadFX.class.getResource("/fxml/Main.fxml"));
+            Parent root = FXMLLoader.load(
+                Objects.requireNonNull(NotepadFX.class.getResource(MAIN_FXML_PATH))
+            );
             Scene scene = new Scene(root);
 
             primaryStage.setTitle("NotepadFX");
-            primaryStage.getIcons().add(new Image(NotepadFX.class.getResource("/images/notepadfx_icon.png").toExternalForm()));
+            primaryStage.getIcons().add(new Image(
+                Objects.requireNonNull(NotepadFX.class.getResource(APP_ICON_PATH)).toExternalForm()
+            ));
             primaryStage.setScene(scene);
-
             primaryStage.show();
-
         } catch (Exception e) {
-            e.printStackTrace();
-
-            Alert alert = new Alert(AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Error");
-            alert.setContentText(e.toString());
-
-            alert.showAndWait();
+            DialogHelper.showError(primaryStage, e);
         }
     }
 

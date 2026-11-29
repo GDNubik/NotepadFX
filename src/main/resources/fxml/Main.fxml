@@ -27,7 +27,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.github.gdnubik.notepadfx.MainController">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="480.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.github.gdnubik.notepadfx.controller.MainController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -42,15 +42,15 @@
         <menus>
           <Menu mnemonicParsing="false" text="Файл">
             <items>
-              <MenuItem fx:id="saveText" mnemonicParsing="false" onAction="#saveText" text="Сохранить" />
-                  <MenuItem mnemonicParsing="false" onAction="#saveTextAs" text="Сохранить как..." />
-                  <MenuItem mnemonicParsing="false" onAction="#openTextFile" text="Загрузить" />
+              <MenuItem fx:id="saveMenuItem" mnemonicParsing="false" onAction="#saveFile" text="Сохранить" />
+                  <MenuItem mnemonicParsing="false" onAction="#saveFileAs" text="Сохранить как..." />
+                  <MenuItem mnemonicParsing="false" onAction="#openFile" text="Загрузить" />
             </items>
           </Menu>
             <Menu mnemonicParsing="false" text="Правка">
                <items>
-                  <MenuItem fx:id="undo" mnemonicParsing="false" text="Отменить" />
-                  <MenuItem fx:id="redo" mnemonicParsing="false" text="Повторить" />
+                  <MenuItem fx:id="undoMenuItem" mnemonicParsing="false" text="Отменить" />
+                  <MenuItem fx:id="redoMenuItem" mnemonicParsing="false" text="Повторить" />
                </items>
             </Menu>
           <Menu mnemonicParsing="false" text="Опции">
@@ -60,9 +60,9 @@
                   <MenuItem mnemonicParsing="false" onAction="#openInfoWindow" text="О программе" />
             </items>
           </Menu>
-          <Menu fx:id="exit" mnemonicParsing="false" onMenuValidation="#exitNotepad1" onShown="#hideExit" text="Выход">
+          <Menu fx:id="exitMenu" mnemonicParsing="false" onShown="#handleExitMenuShown" text="Выход">
                <items>
-                  <MenuItem mnemonicParsing="false" text="Hello, World!" />
+                  <MenuItem mnemonicParsing="false" visible="false" />
                </items></Menu>
         </menus>
       </MenuBar>
