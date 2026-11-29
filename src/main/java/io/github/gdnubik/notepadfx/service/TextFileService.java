@@ -88,7 +88,14 @@ public final class TextFileService {
      * Проверяет, превышает ли файл порог предупреждения о размере.
      */
     public boolean isLargeFile(Path path) throws IOException {
-        return Files.size(path) > LARGE_FILE_THRESHOLD_BYTES;
+        return isLargeFile(path, LARGE_FILE_THRESHOLD_BYTES);
+    }
+
+    /**
+     * Проверяет, превышает ли файл указанный порог размера в байтах.
+     */
+    public boolean isLargeFile(Path path, long thresholdBytes) throws IOException {
+        return Files.size(path) > thresholdBytes;
     }
 
     /**
