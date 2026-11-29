@@ -1,0 +1,22 @@
+NotepadFX
+Copyright 2026 GDNubik (NubikGames)
+
+This product includes software developed by GDNubik (NubikGames)
+licensed under the Apache License, Version 2.0.
+
+This product uses the following third-party components as unmodified
+external dependencies:
+
+- OpenJFX (JavaFX) 25.0.1 (https://github.com/openjdk/jfx)
+  Copyright (c) 2013, 2024, Oracle and/or its affiliates.
+  Licensed under the GNU General Public License v2.0 with Classpath Exception.
+
+- juniversalchardet 2.5.0 (https://github.com/albfernandez/juniversalchardet)
+  Copyright (c) 2002-2005, Netscape Communications Corporation.
+  Portions copyright (c) 2007-2024, Alberto Fernandez.
+  Used under the Mozilla Public License 1.1 (selected from MPL 1.1 / GPL 2.0 / LGPL 2.1).
+  Source code is available at https://github.com/albfernandez/juniversalchardet
+
+- AtlantaFX (atlantafx-base) 2.1.0 (https://github.com/mkpaz/atlantafx)
+  Copyright (c) 2022-2025, Manolo Pazos.
+  Licensed under the MIT License.

@@ -1,16 +1,31 @@
-This software uses the following third-party libraries:
+This software uses the following third-party libraries (managed via Maven):
 
 =========================================================================
 
-1. JavaFX 25.0.1 (https://github.com/openjdk/jfx)
-   License: GNU GPL v2 with Classpath Exception
+Runtime / Compile Dependencies:
+
+1. OpenJFX (JavaFX) 25.0.1 (org.openjfx:javafx-controls, javafx-fxml)
+   URL: https://github.com/openjdk/jfx
+   License: GNU General Public License v2.0 with Classpath Exception
    Copyright (c) 2013, 2024, Oracle and/or its affiliates. All rights reserved.
 
-2. juniversalchardet 2.5.0 (https://github.com/albfernandez/juniversalchardet)
-   License: Mozilla Public License 1.1 (chosen from Tri-license: GPL/LGPL/MPL)
+2. juniversalchardet 2.5.0 (com.github.albfernandez:juniversalchardet)
+   URL: https://github.com/albfernandez/juniversalchardet
+   License: Mozilla Public License 1.1 (selected from Tri-license: MPL 1.1 / GPL 2.0 / LGPL 2.1)
    Copyright (c) 2002-2005, Netscape Communications Corporation.
-   Portions copyright (c) 2007-2024, Alberto Fernández.
+   Portions copyright (c) 2007-2024, Alberto Fernandez.
+   Note: Used as an unmodified external binary dependency; compatible with Apache 2.0 under MPL 1.1.
 
-3. AtlantaFX Themes 2.1.0 (https://github.com/mkpaz/atlantafx)
+3. AtlantaFX Themes 2.1.0 (io.github.mkpaz:atlantafx-base)
+   URL: https://github.com/mkpaz/atlantafx
    License: MIT License
    Copyright (c) 2022-2025, Manolo Pazos.
+
+=========================================================================
+
+Test Dependencies (not distributed with the application):
+
+4. JUnit Jupiter 5.11.4 (org.junit.jupiter:junit-jupiter)
+   URL: https://junit.org/junit5/
+   License: Eclipse Public License 2.0
+   Copyright (c) 2015-2024, the JUnit team.
